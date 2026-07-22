@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* SmartSpend Design System - Financial App Theme */
+    --background: 245 50% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    /* Primary - Trustworthy Blue */
+    --primary: 215 85% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 215 85% 65%;
+    --primary-dark: 215 85% 35%;
+
+    /* Secondary - Calming Teal */
+    --secondary: 175 60% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 175 60% 70%;
+
+    /* Success - Wealth Green */
+    --success: 145 70% 45%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 145 70% 90%;
+
+    /* Warning - Attention Orange */
+    --warning: 35 85% 55%;
+    --warning-foreground: 0 0% 100%;
+    --warning-light: 35 85% 95%;
+
+    /* Expense Red */
+    --expense: 355 75% 55%;
+    --expense-foreground: 0 0% 100%;
+    --expense-light: 355 75% 95%;
+
+    --muted: 220 15% 96%;
+    --muted-foreground: 215 15% 60%;
+
+    --accent: 175 50% 95%;
+    --accent-foreground: 175 60% 25%;
+
+    --destructive: 355 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 90%;
+    --input: 220 20% 96%;
+    --ring: 215 85% 45%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-light)));
+    --gradient-success: linear-gradient(135deg, hsl(var(--success)), hsl(145 70% 60%));
+    --gradient-dashboard: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+
+    /* Shadows */
+    --shadow-card: 0 4px 20px -8px hsl(var(--primary) / 0.15);
+    --shadow-elevated: 0 8px 30px -12px hsl(var(--primary) / 0.25);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Sidebar tokens remain */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .dark {
+    --background: 215 25% 12%;
+    --foreground: 245 50% 95%;
+
+    --card: 215 25% 15%;
+    --card-foreground: 245 50% 95%;
+
+    --popover: 215 25% 15%;
+    --popover-foreground: 245 50% 95%;
+
+    --primary: 215 85% 60%;
+    --primary-foreground: 215 25% 12%;
+    --primary-light: 215 85% 75%;
+    --primary-dark: 215 85% 45%;
+
+    --secondary: 175 60% 45%;
+    --secondary-foreground: 245 50% 95%;
+    --secondary-light: 175 60% 65%;
+
+    --success: 145 70% 50%;
+    --success-foreground: 245 50% 95%;
+    --success-light: 145 70% 20%;
+
+    --warning: 35 85% 60%;
+    --warning-foreground: 245 50% 95%;
+    --warning-light: 35 85% 20%;
+
+    --expense: 355 75% 60%;
+    --expense-foreground: 245 50% 95%;
+    --expense-light: 355 75% 20%;
+
+    --muted: 215 25% 20%;
+    --muted-foreground: 215 15% 65%;
+
+    --accent: 175 50% 20%;
+    --accent-foreground: 175 60% 85%;
+
+    --destructive: 355 75% 60%;
+    --destructive-foreground: 245 50% 95%;
+
+    --border: 215 25% 25%;
+    --input: 215 25% 20%;
+    --ring: 215 85% 60%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Custom progress styling */
+  .progress-error [data-state="complete"] {
+    background: hsl(var(--expense));
+  }
+
+  /* Smooth transitions for all interactive elements */
+  button, .transition-all {
+    transition: var(--transition-smooth);
+  }
+}
